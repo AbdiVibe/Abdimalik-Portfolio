@@ -63,7 +63,8 @@
 
    ---
 
-## 👨‍💻 AuthorAbdimalik Dek Gadhaye
+## 👨‍💻 Author
+Abdimalik Dek Gadhaye
 3rd-year Software Engineering Student | Cybersecurity Enthusiast
 Based in Jijiga, Ethiopia
 
@@ -77,6 +78,7 @@ Based in Jijiga, Ethiopia
 
 ---
 
-## 📜 LicenseThis project is licensed under the MIT License — you are free to use, modify, and distribute it with attribution.
+## 📜 License
+This project is licensed under the MIT License — you are free to use, modify, and distribute it with attribution.
 See the [Looks like the result wasn't safe to show. Let's switch things up and try something else!] file for details.
    
