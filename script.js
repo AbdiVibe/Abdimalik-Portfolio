@@ -1,86 +1,92 @@
-// Dark/Light Mode Toggle
-const toggleBtn = document.getElementById("theme-toggle");
-toggleBtn.addEventListener("click", () => {
-  document.body.classList.toggle("light-mode");
-  toggleBtn.textContent = document.body.classList.contains("light-mode") ? "☀️" : "🌙";
-});
+////////////////////////////////////////////////////
+// Dark / Light Theme Toggle + Save Preference
+////////////////////////////////////////////////////
+const themeBtn = document.getElementById("theme-toggle");
+const savedTheme = localStorage.getItem("theme");
 
-// Smooth Scrolling
-document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', function(e) {
-    e.preventDefault();
-    document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-  });
-});
-
-// Typing Effect in Hero
-const typingText = document.getElementById("typing-text");
-const roles = ["Software Engineering Student", "Cybersecurity Enthusiast", "Future Software Engineer"];
-let roleIndex = 0, charIndex = 0;
-function typeEffect() {
-  if (charIndex < roles[roleIndex].length) {
-    typingText.textContent += roles[roleIndex].charAt(charIndex);
-    charIndex++;
-    setTimeout(typeEffect, 100);
-  } else {
-    setTimeout(() => {
-      typingText.textContent = "";
-      charIndex = 0;
-      roleIndex = (roleIndex + 1) % roles.length;
-      typeEffect();
-    }, 2000);
-  }
+// Apply saved theme on load
+if (savedTheme === "light") {
+  document.body.classList.add("light-mode");
+  themeBtn.textContent = "☀️";
+} else {
+  themeBtn.textContent = "🌙";
 }
-typeEffect();
 
-// Animated Background (particles)
-const canvas = document.createElement("canvas");
-document.body.appendChild(canvas);
-canvas.style.position = "fixed";
-canvas.style.top = 0;
-canvas.style.left = 0;
-canvas.style.zIndex = -1;
-canvas.style.width = "100%";
-canvas.style.height = "100%";
-const ctx = canvas.getContext("2d");
-canvas.width = window.innerWidth;
-canvas.height = window.innerHeight;
-let particles = [];
-const numParticles = 100;
-class Particle {
-  constructor() {
-    this.x = Math.random() * canvas.width;
-    this.y = Math.random() * canvas.height;
-    this.radius = Math.random() * 2 + 1;
-    this.speedY = Math.random() * 1 + 0.5;
-  }
-  update() {
-    this.y += this.speedY;
-    if (this.y > canvas.height) {
-      this.y = 0;
-      this.x = Math.random() * canvas.width;
+themeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+  const isLight = document.body.classList.contains("light-mode");
+  localStorage.setItem("theme", isLight ? "light" : "dark");
+  themeBtn.textContent = isLight ? "☀️" : "🌙";
+});
+
+////////////////////////////////////////////////////
+// Mobile Navigation Menu
+////////////////////////////////////////////////////
+const menuBtn = document.getElementById("menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("show");
+  menuBtn.classList.toggle("active");
+});
+
+// Close menu when clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("show"));
+});
+
+////////////////////////////////////////////////////
+// Typing Animation
+////////////////////////////////////////////////////
+const typing = document.getElementById("typing-text");
+const roles = [
+  "Software Engineering Student",
+  "Cybersecurity Enthusiast",
+  "Future Software Engineer",
+  "Problem Solver"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typingEffect() {
+  const current = roles[roleIndex];
+
+  if (!deleting) {
+    typing.textContent = current.substring(0, charIndex++);
+    if (charIndex > current.length) {
+      deleting = true;
+      setTimeout(typingEffect, 1500);
+      return;
+    }
+  } else {
+    typing.textContent = current.substring(0, charIndex--);
+    if (charIndex === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
     }
   }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-    ctx.fillStyle = "#58a6ff";
-    ctx.fill();
-  }
+  setTimeout(typingEffect, deleting ? 40 : 90);
 }
-function initParticles() {
-  particles = [];
-  for (let i = 0; i < numParticles; i++) particles.push(new Particle());
+typingEffect();
+
+////////////////////////////////////////////////////
+// Scroll Reveal Animation
+////////////////////////////////////////////////////
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+  const windowHeight = window.innerHeight;
+  reveals.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 80) {
+      el.classList.add("active");
+    } else {
+      el.classList.remove("active");
+    }
+  });
 }
-function animate() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => { p.update(); p.draw(); });
-  requestAnimationFrame(animate);
-}
-initParticles();
-animate();
-window.addEventListener("resize", () => {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  initParticles();
-});
+
+window.addEventListener("scroll", revealOnScroll);
+revealOnScroll(); // Trigger on load
