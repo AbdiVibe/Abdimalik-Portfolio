@@ -331,15 +331,37 @@ body.light-mode #particles {
   grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
   gap:2rem;
 }
-.project-card span {
-  display:inline-block;
-  margin-top:15px;
-  padding:5px 12px;
-  border-radius:20px;
-  background:rgba(56,189,248,.15);
-  color:var(--primary);
-  font-size:.85rem;
+.project-card img.project-img {
+  width: 100%;
+  max-width: 400px;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  border: 2px dashed var(--border);
+  object-fit: cover;
 }
 
 /* Contact */
 .contact-box {
+  text-align:center;
+  background:var(--card);
+  padding:3rem;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  backdrop-filter:blur(15px);
+  transition:transform .4s, border-color .4s;
+}
+.contact-box:hover {
+  transform:translateY(-8px);
+  border-color:var(--primary);
+}
+.contact-box i {
+  font-size:1.5rem;
+  color:var(--primary);
+  margin-right:8px;
+}
+.contact-box a {
+  color:var(--primary);
+  text-decoration:none;
+  transition:color var(--transition);
+}
+.contact-box a:hover { color:var(--secondary); }
