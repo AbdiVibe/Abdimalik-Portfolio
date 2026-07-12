@@ -2,21 +2,29 @@
 // Dark / Light Theme Toggle + Save Preference
 ////////////////////////////////////////////////////
 const themeBtn = document.getElementById("theme-toggle");
+const icon = themeBtn.querySelector("i");
 const savedTheme = localStorage.getItem("theme");
 
 // Apply saved theme on load
 if (savedTheme === "light") {
   document.body.classList.add("light-mode");
-  themeBtn.textContent = "☀️";
+  icon.classList.replace("fa-moon", "fa-sun");
 } else {
-  themeBtn.textContent = "🌙";
+  icon.classList.replace("fa-sun", "fa-moon");
 }
 
 themeBtn.addEventListener("click", () => {
   document.body.classList.toggle("light-mode");
   const isLight = document.body.classList.contains("light-mode");
   localStorage.setItem("theme", isLight ? "light" : "dark");
-  themeBtn.textContent = isLight ? "☀️" : "🌙";
+
+  // Animate icon swap
+  icon.classList.add("fade");
+  setTimeout(() => {
+    icon.classList.remove("fa-moon", "fa-sun");
+    icon.classList.add(isLight ? "fa-sun" : "fa-moon");
+    icon.classList.remove("fade");
+  }, 200);
 });
 
 ////////////////////////////////////////////////////
@@ -32,7 +40,10 @@ menuBtn.addEventListener("click", () => {
 
 // Close menu when clicking a link
 document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => navLinks.classList.remove("show"));
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("show");
+    menuBtn.classList.remove("active");
+  });
 });
 
 ////////////////////////////////////////////////////

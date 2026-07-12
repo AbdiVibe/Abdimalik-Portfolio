@@ -37,27 +37,34 @@ body {
 
 /* Navbar */
 .navbar {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 1.2rem 6%;
-  background: rgba(5,8,22,.85);
-  backdrop-filter: blur(15px);
-  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  background: var(--card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   z-index: 1000;
 }
 
+/* Logo */
 .logo {
   font-family: "Space Grotesk";
   font-size: 1.8rem;
   font-weight: 700;
-  background: linear-gradient(90deg, #9333ea, #38bdf8);
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
+/* Nav Links */
 .nav-links {
   display: flex;
   gap: 2rem;
@@ -65,11 +72,11 @@ body {
 }
 
 .nav-links a {
-  color: white;
+  color: var(--text);
   text-decoration: none;
   font-weight: 500;
   position: relative;
-  transition: color .3s;
+  transition: color 0.3s ease;
 }
 
 .nav-links a::after {
@@ -80,7 +87,7 @@ body {
   width: 0%;
   height: 2px;
   background: var(--primary);
-  transition: width .3s;
+  transition: width 0.3s ease;
 }
 
 .nav-links a:hover::after,
@@ -93,35 +100,104 @@ body {
   font-weight: 600;
 }
 
+/* Nav Buttons */
 .nav-buttons {
   display: flex;
   gap: 1rem;
 }
 
-.theme-toggle {
-  background: var(--card);
-  border-radius: 50%;
-  padding: .6rem;
-  transition: background .3s, transform .3s;
+.theme-toggle,
+#menu-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.4rem;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .theme-toggle:hover {
-  background: var(--primary);
-  color: #001018;
   transform: rotate(20deg);
-}
-
-#menu-btn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: 1.4rem;
-  cursor: pointer;
-  transition: transform .3s;
+  color: var(--primary);
 }
 
 #menu-btn:hover {
   transform: scale(1.2);
+}
+
+/* Theme toggle animation */
+.theme-toggle i.fade {
+  opacity: 0;
+  transform: rotate(180deg);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.theme-toggle i {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Light Mode Overrides */
+body.light-mode {
+  --primary: #0284c7;
+  --secondary: #ca8a04;
+  --bg: #f8fafc;
+  --card: rgba(0, 0, 0, 0.05);
+  --text: #0f172a;
+  --muted: #475569;
+  --border: rgba(0,0,0,0.15);
+}
+
+body.light-mode {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.light-mode .navbar {
+  background: rgba(255,255,255,0.75);
+  border: 1px solid rgba(0,0,0,0.1);
+}
+
+body.light-mode .nav-links a {
+  color: var(--text);
+}
+
+body.light-mode .nav-links a.active {
+  color: var(--secondary);
+}
+
+body.light-mode .theme-toggle,
+body.light-mode #menu-btn {
+  color: var(--text);
+}
+
+body.light-mode .secondary {
+  color: var(--text);
+}
+
+body.light-mode footer {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+body.light-mode #particles {
+  opacity: 0.2;
+}
+
+/* Mobile menu */
+@media(max-width:768px){
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: var(--card);
+    flex-direction: column;
+    text-align: center;
+    padding: 2rem;
+    display: none;
+    border-radius: 0 0 16px 16px;
+  }
+  .nav-links.show { display: flex; }
+  #menu-btn { display: block; }
 }
 
 /* Hero */
@@ -267,53 +343,3 @@ body {
 
 /* Contact */
 .contact-box {
-  text-align:center;
-  background:var(--card);
-  padding:3rem;
-  border-radius:var(--radius);
-  border:1px solid var(--border);
-}
-.contact-box a {
-  color:var(--primary);
-  text-decoration:none;
-  transition:color var(--transition);
-}
-.contact-box a:hover { color:var(--secondary); }
-
-/* Footer */
-footer {
-  text-align:center;
-  padding:2rem;
-  background:#020617;
-  color:var(--muted);
-}
-
-/* Scroll animation */
-.reveal {
-  opacity:0;
-  transform:translateY(40px);
-  transition:opacity 1s, transform 1s;
-}
-.reveal.active {
-  opacity:1;
-  transform:none;
-}
-
-/* Mobile */
-@media(max-width:768px){
-  .nav-links {
-    position:absolute;
-    top:80px; left:0;
-    width:100%;
-    background:#050816;
-    display:none;
-    flex-direction:column;
-    text-align:center;
-    padding:2rem;
-  }
-  .nav-links.show { display:flex; }
-  #menu-btn { display:block; }
-  .hero h1 { font-size:2.4rem; }
-  .profile-img { width:170px; height:170px; }
-  .section h2 { font-size:2.2rem; }
-}
