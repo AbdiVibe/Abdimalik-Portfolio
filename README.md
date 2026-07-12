@@ -71,10 +71,10 @@ Based in Jijiga, Ethiopia
 ---
 
 ## 📬 Contact
-• 📧 Email: Abdimalikvibe@gmail.com
-• 📱 Phone: +251xxxxxxxxx
-• 🌐 GitHub: AbdiVibe
-• 💼 LinkedIn: Abdimalik Gadhaye
+- 📧 Email: Abdimalikvibe@gmail.com
+- 📱 Phone: +251*********
+- 🌐 GitHub: AbdiVibe
+- 💼 LinkedIn: Abdimalik Gadhaye
 
 ---
 
